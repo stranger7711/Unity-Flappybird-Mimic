@@ -2,32 +2,23 @@ using UnityEngine;
 
 public class PlayerBackwardJumpState : PlayerInAirState
 {
-    public PlayerBackwardJumpState(Player player, StateMachine stateMachine, FrameDataList frameDataList, SpriteRenderer spriteRenderer) : base(player, stateMachine, frameDataList, spriteRenderer)
+    public PlayerBackwardJumpState(Player player, StateMachine stateMachine) : base(player, stateMachine)
     {
     }
 
     public override void Enter()
     {
         base.Enter();
+        player.SetVelocity(-player.facingDirection * player.moveBackwardSpeed, player.jumpForce);
     }
 
-    public override void Update()
+    public override void Tick()
     {
-        base.Update();
-        if (player.isGrounded)
+        base.Tick();
+
+        if (rb2d.linearVelocityY < 0)
         {
-            if (player.movementInput.x == player.facingDirection)
-            {
-                stateMachine.ChangeState(player.moveForwardState);
-            }
-            else if (player.movementInput.x != player.facingDirection && player.movementInput.x != 0)
-            {
-                stateMachine.ChangeState(player.moveBackwardState);
-            }
-            else if (player.movementInput == Vector2.zero)
-            {
-                stateMachine.ChangeState(player.idleState);
-            }
+            stateMachine.ChangeState(player.fallState);
         }
     }
 }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerGroundedState : PlayerState
 {
-    public PlayerGroundedState(Player player, StateMachine stateMachine, FrameDataList frameDataList, SpriteRenderer spriteRenderer) : base(player, stateMachine, frameDataList, spriteRenderer)
+    public PlayerGroundedState(Player player, StateMachine stateMachine, FrameDataList frameDataList, FrameAnimator frameAnimator) : base(player, stateMachine, frameDataList, frameAnimator)
     {
     }
 
@@ -11,9 +11,9 @@ public class PlayerGroundedState : PlayerState
         base.Enter();
     }
 
-    public override void Update()
+    public override void Tick()
     {
-        base.Update();
+        base.Tick();
 
         if (player.movementInput.y > 0)
         {

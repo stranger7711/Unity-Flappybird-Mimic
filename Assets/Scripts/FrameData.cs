@@ -1,56 +1,30 @@
 using System;
 using UnityEngine;
 
-[CreateAssetMenu]
-[System.Serializable]
-public class FrameDataList : ScriptableObject
-{
-    public FrameData[] frameDataList;
-
-    public FrameData GetFrame(int index)
-    {
-        if (index >= 0 && index < frameDataList.Length)
-            return frameDataList[index];
-        return null;
-    }
-
-    public int GetFrameCount()
-    {
-        return frameDataList.Length;
-    }
-}
-
 [System.Serializable]
 public class FrameData 
 {
+    public int duration = 1;
     public Sprite sprite;
     public int xPosMove;
     public int yPosMove;
-    public float xSpriteOffSet ;
-    public float ySpriteOffSet ;
-    public bool isAttackFrame;
+    public float xSpriteOffset ;
+    public float ySpriteOffset ;
     public FrameType frameType;
-    public bool isLastFrame;
     public bool isActiveHitBox;
     public float hurtBoxSizeX;
     public float hurtBoxSizeY;
+    public float hurtBoxOffsetX;
+    public float hurtBoxOffsetY;
     public float hitBoxSizeX;
     public float hitBoxSizeY;
+    public float hitBoxOffsetX;
+    public float hitBoxOffsetY;
     public Color SpriteColor;
-
-    public int GetxPosMove()
-    {
-        return xPosMove;
-    }
-
-    public int GetyPosMove()
-    {
-        return yPosMove;
-    }
-
+    public bool loop;
     public Vector2 GetOffset()
     {
-        return new Vector2(xSpriteOffSet, ySpriteOffSet);
+        return new Vector2(xSpriteOffset, ySpriteOffset);
     }
 }
 
@@ -58,6 +32,7 @@ public class FrameData
 
 public enum FrameType
 {
+    None,
     startUp,
     active,
     recovery

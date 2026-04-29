@@ -21,11 +21,9 @@ public class StateMachine
     {
         if (currentState != null)
         {
-            currentState.Update();
-            currentState.PostUpdate();
+            currentState.Tick();
         }
         Debug.Log("Current State: " + currentState.GetType().Name);
     }
-
 }
 

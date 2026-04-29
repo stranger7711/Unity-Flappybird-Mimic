@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerIdleState : PlayerGroundedState
 {
-    public PlayerIdleState(Player player, StateMachine stateMachine, FrameDataList frameDataList, SpriteRenderer spriteRenderer) : base(player, stateMachine, frameDataList, spriteRenderer)
+    public PlayerIdleState(Player player, StateMachine stateMachine, FrameDataList frameDataList, FrameAnimator frameAnimator) : base(player, stateMachine, frameDataList, frameAnimator)
     {
     }
 
@@ -11,16 +11,16 @@ public class PlayerIdleState : PlayerGroundedState
         base.Enter();
     }
 
-    public override void Update()
+    public override void Tick()
     {
-        base.Update();
+        base.Tick();
         if (player.movementInput.x != 0)
         {
             if (player.movementInput.x == player.facingDirection)
             {
                 stateMachine.ChangeState(player.moveForwardState);
             }
-            else
+            else if (player.movementInput.x != player.facingDirection)
             {
                 stateMachine.ChangeState(player.moveBackwardState);
             }

@@ -2,15 +2,22 @@ using UnityEngine;
 
 public class PlayerInAirState : PlayerState
 {
-    public PlayerInAirState(Player player, StateMachine stateMachine, FrameDataList frameDataList, SpriteRenderer spriteRenderer) : base(player, stateMachine, frameDataList, spriteRenderer)
+    public PlayerInAirState(Player player, StateMachine stateMachine) : base(player, stateMachine)
     {
     }
     public override void Enter()
     {
         base.Enter();
+        rb2d.linearDamping = 0.1f;
     }
-    public override void Update()
+
+    public override void Tick()
     {
-        base.Update();
+        base.Tick();
+
+        //if (playerInput.Player.Attack.WasPressedThisFrame())
+        //{
+        //    stateMachine.ChangeState(player.jumpAttackState);
+        //}
     }
 }

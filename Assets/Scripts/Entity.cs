@@ -6,8 +6,14 @@ public class Entity : MonoBehaviour
 {
     [SerializeField] protected SpriteRenderer spriteRenderer;
     [SerializeField] protected StateMachine statemachine;
-    [SerializeField] protected EntityPhysics entityPhysics;
+    [SerializeField] public FrameAnimator frameAnimator;
     [SerializeField] protected BoxCollider2D hurtBox;
+    [SerializeField] protected BoxCollider2D pushBox;
+    [SerializeField] public Rigidbody2D rb2d;
+    [SerializeField] public LayerMask whatIsGround;
+    [SerializeField] protected float groundCheckDistance = 0.1f;
+
+    public bool groundDetected { get; private set; }
 
     //public event Action OnFlipped;
 
@@ -18,78 +24,9 @@ public class Entity : MonoBehaviour
     {
         statemachine = new StateMachine();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        entityPhysics = new EntityPhysics();
-
+        rb2d = GetComponent<Rigidbody2D>();
     }
 
-
-    public void TogglePhysics(bool toggle)
-    {
-
-    }
-
-    private void FixedUpdate()
-    {
-        statemachine.UpdateActiveState();
-        SnapPOS();
-        entityPhysics.position = this.transform.position;
-
-    }
-
-    private void SnapPOS()
-    {
-        float snappedX = Mathf.Round(this.transform.position.x * 100f) / 100f;
-        float snappedY = Mathf.Round(this.transform.position.y * 100f) / 100f;
-
-        this.transform.position = new Vector3(snappedX, snappedY, 0);
-    }
-
-    //public bool CheckGrounded()
-    //{
-    //    // Cast a small box at the feet
-    //    RaycastHit2D hit = Physics2D.BoxCast(
-    //        transform.position,
-    //        new Vector2(pushBox.size.x, 0.1f),
-    //        0f,
-    //        Vector2.down,
-    //        0.1f,
-    //        LayerMask.GetMask("Environment")
-    //    );
-
-    //    return hit.collider != null;
-    //}
-
-    //public void Move(int x, int y)
-    //{
-    //    Debug.Log("Move Called");
-    //    float distance = x / 100f;
-    //    Vector2 pushBoxDirection = x > 0 ? Vector2.right : Vector2.left;  // calculate the direction of the push box based on move direction
-    //    RaycastHit2D hit = Physics2D.BoxCast(
-    //    transform.position,
-    //    pushBox.size,
-    //    0f,
-    //    pushBoxDirection,
-    //    Mathf.Abs(distance),
-    //    LayerMask.GetMask("Environment")
-    //    );
-
-    //    if (hit.collider == null)
-    //    {
-    //        Debug.Log("No wall detected, moving normally.");
-    //        // Path is clear, move normally
-    //        this.transform.Translate(Vector3.right * distance);
-    //        entityPhysics.SetVelocityFromMove(x, y);
-    //    }
-    //    else if (!hit.collider.isTrigger)
-    //    {
-    //        // There's a wall! Move exactly up to the wall, but no further
-    //        float spaceToWall = hit.distance;
-    //        this.transform.Translate(Vector2.right * spaceToWall);
-    //    }
-
-
-    //    //HandleFlipSprite(x);
-    //}
     public void HandleFlipSprite(float xVelocity)
     {
         if (xVelocity > 0 && isFacingRight == false)
@@ -113,4 +50,26 @@ public class Entity : MonoBehaviour
         //OnFlipped?.Invoke();
     }
 
+    public void SetVelocity(float xVelocity, float yVelocity)
+    {
+
+        rb2d.linearVelocity = new Vector2(xVelocity, yVelocity);
+
+    }
+
+    private void HandleCollisionDetection()
+    {
+        groundDetected = Physics2D.Raycast(transform.position, Vector2.down, groundCheckDistance, whatIsGround);
+    }
+
+    private void OnEnable()
+    {
+        TickClock.OnTick += statemachine.UpdateActiveState;
+        TickClock.OnTick += HandleCollisionDetection;
+    }
+    private void OnDisable()
+    {
+        TickClock.OnTick -= statemachine.UpdateActiveState;
+        TickClock.OnTick -= HandleCollisionDetection;
+    }
 }

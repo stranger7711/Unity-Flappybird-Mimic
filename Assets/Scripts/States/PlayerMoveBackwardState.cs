@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerMoveBackwardState : PlayerGroundedState
 {
-    public PlayerMoveBackwardState(Player player, StateMachine stateMachine, FrameDataList frameDataList, SpriteRenderer spriteRenderer) : base(player, stateMachine, frameDataList, spriteRenderer)
+    public PlayerMoveBackwardState(Player player, StateMachine stateMachine) : base(player, stateMachine)
     {
     }
 
@@ -12,9 +12,9 @@ public class PlayerMoveBackwardState : PlayerGroundedState
 
     }
 
-    public override void Update()
+    public override void Tick()
     {
-        base.Update();
+        base.Tick();
 
 
         if (player.movementInput.x != 0)
@@ -26,7 +26,7 @@ public class PlayerMoveBackwardState : PlayerGroundedState
             }
             if (player.movementInput.x != player.facingDirection)
             {
-                player.Move(CurrentFrame.GetxPosMove() * (int)-player.facingDirection, CurrentFrame.GetyPosMove());
+                player.SetVelocity(player.moveBackwardSpeed * -player.facingDirection, player.rb2d.linearVelocityY);
             }
         }
 
@@ -35,6 +35,11 @@ public class PlayerMoveBackwardState : PlayerGroundedState
             stateMachine.ChangeState(player.idleState);
             return;
         }
+    }
 
+    public override void Exit()
+    {
+        base.Exit();
+        player.SetVelocity(0, player.rb2d.linearVelocityY);
     }
 }

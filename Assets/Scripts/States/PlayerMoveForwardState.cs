@@ -4,7 +4,7 @@
 
 public class PlayerMoveForwardState : PlayerGroundedState
 {
-    public PlayerMoveForwardState(Player player, StateMachine stateMachine, FrameDataList frameDataList, SpriteRenderer spriteRenderer) : base(player, stateMachine, frameDataList, spriteRenderer)
+    public PlayerMoveForwardState(Player player, StateMachine stateMachine) : base(player, stateMachine)
     {
         
     }
@@ -15,9 +15,9 @@ public class PlayerMoveForwardState : PlayerGroundedState
 
     }
 
-    public override void Update()
+    public override void Tick()
     {
-        base.Update();
+        base.Tick();
 
 
 
@@ -30,7 +30,7 @@ public class PlayerMoveForwardState : PlayerGroundedState
             }
             if (player.movementInput.x == player.facingDirection)
             {
-                player.Move(CurrentFrame.GetxPosMove() * player.facingDirection, CurrentFrame.GetyPosMove());
+                player.SetVelocity(player.moveForwardSpeed * player.facingDirection, player.rb2d.linearVelocityY);
             }
 
         }
@@ -40,6 +40,12 @@ public class PlayerMoveForwardState : PlayerGroundedState
             stateMachine.ChangeState(player.idleState);
             return;
         }
+    }
+
+    public override void Exit()
+    {
+        base.Exit();
+        player.SetVelocity(0, player.rb2d.linearVelocityY);
     }
 }
 
